@@ -9,6 +9,3 @@ We have a robust PoC implementation of Oak-based IncrementalIndex (passing all u
 OakMap stores all data (keys and values) off-heap, and requires two orders-of-magnitude less on-heap metadata objects. All in all, the on-heap metadata overhead in OakMap is less than 2% in typical use cases, rendering near-optimal RAM utilization and negligible GC overhead. 
 
 Note that OakMap introduces an extra data copy in every code path (to off-heap buffers upon ingestion, and from off-heap buffers upon queries). However, it mitigates this overhead through (1) GC elimination, and (2) optimized zero-copy (ZC) API, which allows in-place updates and selective retrieval of data. OakMap has simple built-in memory management, which allocates and releases system memory on behalf of the application. This blends well with Druid’s memory usage pattern, as IncrementalIndex monotonically grows until the flush to disk, and is released in bulk once the flush is complete. 
-
-#### Resources
-[1] Oak: a Scalable Off-Heap Allocated Key-Value Map. ACM Conference on Principles and Practices of Parallel Programming (PPoPP) ‘2020. 
