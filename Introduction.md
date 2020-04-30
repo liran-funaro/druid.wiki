@@ -10,22 +10,5 @@ OakMap stores all data (keys and values) off-heap, and requires two orders-of-ma
 
 Note that OakMap introduces an extra data copy in every code path (to off-heap buffers upon ingestion, and from off-heap buffers upon queries). However, it mitigates this overhead through (1) GC elimination, and (2) optimized zero-copy (ZC) API, which allows in-place updates and selective retrieval of data. OakMap has simple built-in memory management, which allocates and releases system memory on behalf of the application. This blends well with Druid’s memory usage pattern, as IncrementalIndex monotonically grows until the flush to disk, and is released in bulk once the flush is complete. 
 
-#### Limitations
-
-It is possible that for some workloads, the on-heap implementation will have better performance (albeit consuming more RAM) compared to Oak implementation.
-For that, we added an ingestion configuration that allows the user to select the preferred incremental index implementation (on-heap, off-heap, or Oak).
-```json
-{
-  "spec": {
-    ...
-    "tuningConfig": {
-      ...
-      "incrementalIndexType": "oak / onheap / offheap",
-      ...
-    }
-  }
-}
-```
-
 #### Resources
 [1] Oak: a Scalable Off-Heap Allocated Key-Value Map. ACM Conference on Principles and Practices of Parallel Programming (PPoPP) ‘2020. 
