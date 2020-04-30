@@ -21,10 +21,10 @@ Figure 1b. Index ingestion - throughput scaling with RAM budget.
 
 Fig 1 depicts the results (Fig 1a is task-centric whereas Fig 1b is RAM-centric). The OakMap-based index scales to 8 indexing tasks, whereas the CSL-based implementations can only scale to 4 tasks (OOM exception beyond that scale). We see that the new index is significantly more memory-efficient - i.e., it uses far less memory to achieve the same performance. In case the RAM resource is scarce, this also translates to overall system throughput (indexing speed). 
 
-Note that experiments with 5x-10x bigger indexes [1] show that the ingestion with the Oak-based index is not only more memory efficient than with the CSL-based indexes but also much faster. However, we did not alter the maxRowsInMemory value here since doing so would have affected the query latencies, which are well-balanced with other parts of the system in the default configuration. 
+Note that experiments with 5x-10x bigger indexes [1] show that the ingestion with the Oak-based index is not only more memory efficient than with the CSL-based indexes but also much faster. However, we did not alter the `maxRowsInMemory` value here since doing so would have affected the query latencies, which are well-balanced with other parts of the system in the default configuration. 
 
 ### Experiment 2 - queries (component-level benchmarks)
-We present here Druid’s benchmarks that are relevant to the incremental index implementation. In all the benchmarks, we set rowsPerSegment=1000000. To reduce noise in the results, we disabled the hyper-threading in the machine, pin the benchmark process to one core, and bound the memory allocation to the node of the pinned core.
+We present here Druid’s benchmarks that are relevant to the incremental index implementation. In all the benchmarks, we set `rowsPerSegment=1000000`. To reduce noise in the results, we disabled the hyper-threading in the machine, pin the benchmark process to one core, and bound the memory allocation to the node of the pinned core.
 
 Wherever the benchmark supports, we tested with and without rollups, and the query benchmarks were tested in ascending and descending order. Oak’s implementation had better throughput in the ingestion benchmark (Fig 2a) because it used significantly less on-heap objects and thus much less time was spent in GC. Queries that required the result to be in descending order (Fig 2c) run’s much faster using Oak’s implementation.
 
@@ -41,10 +41,10 @@ Figure 2d. Ascending only query benchmarks.
 
 Fig 2 depicts the benchmarks’ results. The horizontal axis indicates Oak’s performance compared to on-heap performance. The 100% red mark indicates the performance with the on-heap implementation, higher than 100% means Oak implementation had better throughput than the off-heap one. The error bars indicate the standard deviations of the measurements that result from running the same benchmark with different parameters.
 
-### _Note:_
+#### _Note:_
 We ran each of the above benchmarks with sufficient number of warmup and test iterations, depending on the execution time of each test:
- * `IncrementalIndexReadBenchmark` (read and readwithFilters) ran 100 warmup iterations and 1,000 test iterations
+ * `IncrementalIndexReadBenchmark` (`read` and `readwithFilters`) ran 100 warmup iterations and 1,000 test iterations
  * All the query benchmarks ran 50 warmup iterations and 200 test iterations
- * The ingest benchmark (addRows) ran 30 warmup iterations and 100 test iterations
- * The persist benchmark (persistV9) ran 10 warmup iterations and 50 test iterations
+ * The ingest benchmark (`addRows`) ran 30 warmup iterations and 100 test iterations
+ * The persist benchmark (`persistV9`) ran 10 warmup iterations and 50 test iterations
 In addition, we repeated this process four times for each test.
