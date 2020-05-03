@@ -130,7 +130,8 @@ We follow Druid’s standard [configuration](https://druid.apache.org/docs/lates
 
 We exercise both plain index and rollup index generation (1000 rows per unique timestamp). The rollup index schema contains more dimensions, for which the tool rarely produces unique combinations. For that reason, the number of rows in the rollup index is similar to the number of rows in the plain index. The resource consumption and performance results for both indexes are therefore similar too; we don’t distinguish between them going forward. 
 
-We allocate each indexing task JVM the minimum amount of RAM at which it can sustain the maximum single-thread indexing speed (i.e., with less memory the task would experience either an OOM exception or a severe GC-incurred performance drop). With the OakMap-based index, the memory footprint is 4.5GB/task (~1.4KB/row, or 1.17x overhead). With the on-heap CSL-based implementation it is 7GB/task (~3.4KB/row, or 2.83x overhead), whereas for the off-heap one it is 6.5GB/task (~3.1KB/row, or 2.56x overhead) In other words, the CSL-based index requires a 2.5GB RAM headroom per task, to manage the GC overhead. 
+We allocate each indexing task JVM the minimum amount of RAM at which it can sustain the maximum single-thread indexing speed (i.e., with less memory the task would experience either an OOM exception or a severe GC-incurred performance drop). With the OakMap-based index, the memory footprint is 4.5GB/task (~1.4KB/row, or 1.17x overhead). With the on-heap CSL-based implementation it is 7GB/task (~3.4KB/row, or 2.83x overhead), whereas for the off-heap one it is 6.5GB/task (~3.1KB/row, or 2.56x overhead).
+In other words, the CSL-based index requires a 2.5GB RAM headroom per task, to manage the GC overhead. 
 
 <p align="center">
 [[img/system-concurrency.png]]
