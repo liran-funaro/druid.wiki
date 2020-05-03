@@ -180,4 +180,5 @@ We ran each of the above benchmarks with sufficient number of warmup and test it
  * All the query benchmarks ran 50 warmup iterations and 200 test iterations
  * The ingest benchmark (`addRows`) ran 30 warmup iterations and 100 test iterations
  * The persist benchmark (`persistV9`) ran 10 warmup iterations and 50 test iterations
+
 In addition, we repeated this process four times for each test.
