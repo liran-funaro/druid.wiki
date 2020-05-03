@@ -6,7 +6,7 @@ All experiments build from scratch a one-segment Druid data source (table),  by 
 
 We follow Druid’s standard [configuration](https://druid.apache.org/docs/latest/ingestion/index.html): (1) `maxRowsInMemory=1000000` (the in-memory index is flushed every 1M rows), and (2) `maxPendingPersists=0` (one background persist operation per in-memory index). 
 <details>
-<summary>Example of ingestion schema (JSON) for 8 workers.</summary>
+<summary>Example of ingestion schema (JSON) for 8 workers using Oak incremental-index.</summary>
 
 ```json
 {
@@ -106,6 +106,7 @@ We follow Druid’s standard [configuration](https://druid.apache.org/docs/lates
     },
     "tuningConfig": {
       "type": "index_parallel",
+      "incrementalIndexType": "oak",
       "maxRowsInMemory": 1000000,
       "maxBytesInMemory": 1610612768,
       "maxNumConcurrentSubTasks": 8,
