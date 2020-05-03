@@ -1,3 +1,4 @@
+### Experimental Setup
 We compare our OakMap-based IncrementalIndex with the currently implemented CSL-based index. The latter has two implementations in Druid: (1) both the keys and the values are (on-heap) Java objects (the default), and (2) the keys are Java objects whereas the values are stored in (individual) off-heap ByteBuffers. The hardware testbed is a 12-core (24-hyperthread) Intel server (E5-2620 v2 @ 2.10GHz) with 46GB of RAM and SSD storage. Our runtime is RedHat 6 with Java 8 (build 1.8.0_241-b07).
 
 ### Experiment 1 - index ingestion (system benchmark)
