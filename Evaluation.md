@@ -28,16 +28,25 @@ We present here Druid’s benchmarks that are relevant to the incremental index 
 
 Wherever the benchmark supports, we tested with and without rollups, and the query benchmarks were tested in ascending and descending order. Oak’s implementation had better throughput in the ingestion benchmark (Fig 2a) because it used significantly less on-heap objects and thus much less time was spent in GC. Queries that required the result to be in descending order (Fig 2c) run’s much faster using Oak’s implementation.
 
+<p align="center">
+[[img/benchmarks-ingest.png]]
 Figure 2a. Plain/rollup ingestion/persist benchmarks.
+</p>
 
-
+<p align="center">
+[[img/benchmarks-read.png]]
 Figure 2b. Plain/rollup read benchmarks.
+</p>
 
-
+<p align="center">
+[[img/benchmarks-query-ascend-descend.png]]
 Figure 2c. Ascending/descending query benchmarks.
+</p>
 
-
+<p align="center">
+[[img/benchmarks-query-ascend.png]]
 Figure 2d. Ascending only query benchmarks.
+</p>
 
 Fig 2 depicts the benchmarks’ results. The horizontal axis indicates Oak’s performance compared to on-heap performance. The 100% red mark indicates the performance with the on-heap implementation, higher than 100% means Oak implementation had better throughput than the off-heap one. The error bars indicate the standard deviations of the measurements that result from running the same benchmark with different parameters.
 
