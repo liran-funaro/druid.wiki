@@ -110,7 +110,7 @@ We follow Druid’s standard [configuration](https://druid.apache.org/docs/lates
       "maxBytesInMemory": 1610612768,
       "maxNumConcurrentSubTasks": 8,
       "maxRetry": 0,
-      "partitionSpec": {
+      "partitionsSpec": {
         "type": "dynamic",
         "maxRowsPerSegment": 500000000,
         "maxTotalRows": 500000000
