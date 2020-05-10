@@ -143,7 +143,7 @@ Figure 1a. Index ingestion - throughput scaling with #tasks.
 Figure 1b. Index ingestion - throughput scaling with RAM budget. 
 </p>
 
-Fig 1 depicts the results (Fig 1a is task-centric whereas Fig 1b is RAM-centric). The OakMap-based index scales to 8 indexing tasks, whereas the CSL-based implementations can only scale to 4 tasks (OOM exception beyond that scale). We see that the new index is significantly more memory-efficient - i.e., it uses far less memory to achieve the same performance. In case the RAM resource is scarce, this also translates to overall system throughput (indexing speed). 
+Fig 1 depicts the results (Fig 1a is task-centric whereas Fig 1b is RAM-centric). The OakMap-based index scales to 8 indexing tasks, whereas the CSL-based implementations can only scale up to 5 tasks (OOM exception beyond that scale). We see that the new index is significantly more memory-efficient - i.e., it uses far less memory to achieve the same performance. In case the RAM resource is scarce, this also translates to overall system throughput (indexing speed). 
 
 Note that experiments with 5x-10x bigger indexes [1] show that the ingestion with the Oak-based index is not only more memory efficient than with the CSL-based indexes but also much faster. However, we did not alter the `maxRowsInMemory` value here since doing so would have affected the query latencies, which are well-balanced with other parts of the system in the default configuration. 
 
