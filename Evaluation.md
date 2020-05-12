@@ -179,7 +179,7 @@ Fig 2 depicts the benchmarks’ results. The horizontal axis indicates Oak’s p
 We ran each of the above benchmarks with sufficient number of warmup and test iterations, depending on the execution time of each test (see below).
 In addition, we repeated this process four times for each test.
 
-| Group | Benchmarks | Warmup iterations | Test Iteration |
+| Group | Benchmarks | Warmup Iterations | Test Iteration |
 | --- | --- | --- | --- |
 | ingest | add rows | 30| 100 |
 | persist | persist | 10 | 50 |
