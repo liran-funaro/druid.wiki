@@ -150,7 +150,7 @@ Note that experiments with 5x-10x bigger indexes [1] show that the ingestion wit
 ### Experiment 2 - queries (component-level benchmarks)
 We present here Druid’s benchmarks that are relevant to the incremental index implementation. In all the benchmarks, we set `rowsPerSegment=1000000`. To reduce noise in the results, we disabled the hyper-threading in the machine, pin the benchmark process to one core, and bound the memory allocation to the node of the pinned core.
 
-Wherever the benchmark supports, we tested with and without rollups, and the query benchmarks were tested in ascending and descending order. Oak’s implementation had better throughput in the ingestion benchmark (Fig 2a) because it used significantly less on-heap objects and thus much less time was spent in GC. Queries that required the result to be in descending order (Fig 2c) run’s much faster using Oak’s implementation.
+Wherever the benchmark supports, we tested with and without rollups, and the query benchmarks were tested in ascending and descending order. Oak’s implementation had better throughput in the ingestion benchmark (Fig 2 - add rows) because it used significantly less on-heap objects and thus much less time was spent in GC. Queries that required the result to be in descending order (Fig 2 - scan, timeseries, filtered aggregator) run’s much faster using Oak’s implementation.
 
 <p align="center">
 [[img/benchmarks-all.png]]
@@ -164,7 +164,7 @@ Fig 2 depicts the benchmarks’ results. The horizontal axis indicates Oak’s p
 
 | Benchmark Name | Benchmark Class and Method |
 | --- | --- |
-| ingest | `IndexIngestionBenchmark.addRows` |
+| add rows | `IndexIngestionBenchmark.addRows` |
 | persist | `IndexPersistBenchmark.persistV9` |
 | read | `IncrementalIndexReadBenchmark.read` |
 | read (with filters) | `IncrementalIndexReadBenchmark.readwithFilters` |
@@ -181,7 +181,7 @@ In addition, we repeated this process four times for each test.
 
 | Group | Benchmarks | Warmup iterations | Test Iteration |
 | --- | --- | --- | --- |
-| ingest | ingest | 30| 100 |
+| ingest | add rows | 30| 100 |
 | persist | persist | 10 | 50 |
 | read | read, read (with filters) | 100| 1,000 |
 | query | scan, timeseries, filtered aggregator, search, group by, top N  | 50 | 200 |
