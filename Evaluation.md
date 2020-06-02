@@ -135,12 +135,12 @@ In other words, the CSL-based index requires a 2.5GB RAM headroom per task, to m
 
 <p align="center">
 [[img/system-concurrency.png]]
-**Figure 1a**. Index ingestion - throughput scaling with #tasks.
+<b>Figure 1a</b>. Index ingestion - throughput scaling with #tasks.
 </p>
 
 <p align="center">
 [[img/system-ram.png]]
-**Figure 1b**. Index ingestion - throughput scaling with RAM budget. 
+<b>Figure 1b</b>. Index ingestion - throughput scaling with RAM budget. 
 </p>
 
 Fig 1 depicts the results (Fig 1a is task-centric whereas Fig 1b is RAM-centric). The OakMap-based index scales to 8 indexing tasks, whereas the CSL-based implementations can only scale up to 5 tasks (OOM exception beyond that scale). We see that the new index is significantly more memory-efficient - i.e., it uses far less memory to achieve the same performance. In case the RAM resource is scarce, this also translates to overall system throughput (indexing speed). 
@@ -154,7 +154,7 @@ Wherever the benchmark supports, we tested with and without rollups, and the que
 
 <p align="center">
 [[img/benchmarks-all.png]]
-**Figure 2**. Druid's benchmarks.
+<b>Figure 2</b>. Druid's benchmarks.
 </p>
 
 Fig 2 depicts the benchmarks’ results. The horizontal axis indicates Oak’s performance compared to on-heap performance. The 100% red mark indicates the performance with the on-heap implementation, higher than 100% means Oak implementation had better throughput than the off-heap one. The error bars indicate the confidence interval of the measurements that result from running the same benchmark with different parameters.
