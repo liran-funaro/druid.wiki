@@ -114,7 +114,7 @@ We follow Druid’s standard [configuration](https://druid.apache.org/docs/lates
       "partitionsSpec": {
         "type": "dynamic",
         "maxRowsPerSegment": 500000000,
-        "maxTotalRows": 500000000
+        "maxTotalRows": 60000001
       },
       "splitHintSpec": {
         "type": "maxSize",
