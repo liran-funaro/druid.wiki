@@ -133,34 +133,40 @@ We exercise both plain index and rollup index generation (1000 rows per unique t
 We allocate each indexing task JVM the minimum amount of RAM at which it can sustain the maximum single-thread indexing speed (i.e., with less memory the task would experience either an OOM exception or a severe GC-incurred performance drop). With the OakMap-based index, the memory footprint is about 4.5GB/task (~1.4KB/row, or 1.17x overhead). With the on-heap CSL-based implementation it is about 7GB/task (~3.4KB/row, or 2.83x overhead), whereas for the off-heap one it is about 6.5GB/task (~3.1KB/row, or 2.56x overhead).
 In other words, the CSL-based index requires a 2.5GB RAM headroom per task, to manage the GC overhead. 
 
-<p align="center">
-[[img/system-concurrency.png]]
-<b>Figure 1a</b>. Index ingestion - throughput scaling with #tasks.
-</p>
+Figure 1 depicts the results (Figure 1a is task-centric whereas Figure 1b is RAM-centric). The OakMap-based index scales to 8 indexing tasks, whereas the CSL-based implementations can only scale up to 5 tasks (OOM exception beyond that scale). We see that the new index is significantly more memory-efficient - i.e., it uses far less memory to achieve the same performance. In case the RAM resource is scarce, this also translates to overall system throughput (indexing speed). 
 
-<p align="center">
-[[img/system-ram.png]]
-<b>Figure 1b</b>. Index ingestion - throughput scaling with RAM budget. 
-</p>
+| |
+|:--:|
+| [[img/system-concurrency.png]] |
+| <b>Figure 1a</b>. Index ingestion - task-centric (throughput scaling with #tasks). |
+| [[img/system-ram.png]] |
+| <b>Figure 1b</b>. Index ingestion - RAM-centric (throughput scaling with RAM budget). |
 
-Fig 1 depicts the results (Fig 1a is task-centric whereas Fig 1b is RAM-centric). The OakMap-based index scales to 8 indexing tasks, whereas the CSL-based implementations can only scale up to 5 tasks (OOM exception beyond that scale). We see that the new index is significantly more memory-efficient - i.e., it uses far less memory to achieve the same performance. In case the RAM resource is scarce, this also translates to overall system throughput (indexing speed). 
+
 
 Note that experiments with 5x-10x bigger indexes [1] show that the ingestion with the Oak-based index is not only more memory efficient than with the CSL-based indexes but also much faster. However, we did not alter the `maxRowsInMemory` value here since doing so would have affected the query latencies, which are well-balanced with other parts of the system in the default configuration. 
 
 ### Experiment 2 - queries (component-level benchmarks)
 We present here Druid’s benchmarks that are relevant to the incremental index implementation. In all the benchmarks, we set `rowsPerSegment=1000000`. To reduce noise in the results, we disabled the hyper-threading in the machine, pin the benchmark process to one core, and bound the memory allocation to the node of the pinned core.
 
-Wherever the benchmark supports, we tested with and without rollups, and the query benchmarks were tested in ascending and descending order. Oak’s implementation had better throughput in the ingestion benchmark (Fig 2 - add rows) because it used significantly less on-heap objects and thus much less time was spent in GC. Queries that required the result to be in descending order (Fig 2 - scan, timeseries, filtered aggregator) run’s much faster using Oak’s implementation.
+Wherever the benchmark supports, we tested with and without rollups, and the query benchmarks were tested in ascending and descending order. Figure 2 depicts the benchmarks' results. Oak's implementation had better throughput in the ingestion benchmark (Figure 2 - add rows) because it used significantly less on-heap objects and thus much less time was spent in GC. Queries that required the result to be in descending order (Figure 2 - scan, timeseries, filtered aggregator) run’s much faster using Oak’s implementation.
 
-<p align="center">
-[[img/benchmarks-all.png]]
-<b>Figure 2</b>. Druid's benchmarks.
-</p>
+| |
+|--|
+| [[img/benchmarks-all.png]] |
+| <b>Figure 2</b>. Druid's benchmarks. The horizontal axis indicates Oak's performance compared to on-heap performance. The 100% red mark indicates the performance with the on-heap implementation, higher than 100% means Oak implementation had better throughput than the off-heap one. The error bars indicate the confidence interval of the measurements that result from running the same benchmark with different parameters. |
 
-Fig 2 depicts the benchmarks’ results. The horizontal axis indicates Oak’s performance compared to on-heap performance. The 100% red mark indicates the performance with the on-heap implementation, higher than 100% means Oak implementation had better throughput than the off-heap one. The error bars indicate the confidence interval of the measurements that result from running the same benchmark with different parameters.
+We ran each of the above benchmarks with sufficient number of warmup and test iterations, depending on the execution time of each test (see below).
+In addition, we repeated this process four times for each test.
 
-<details>
-<summary>Click here to see the class used for each of the above benchmarks.</summary>
+| Group | Benchmarks | Warmup Iterations | Test Iteration |
+| --- | --- | --- | --- |
+| ingest | add rows | 30| 100 |
+| persist | persist | 10 | 50 |
+| read | read, read (with filters) | 100| 1,000 |
+| query | scan, timeseries, filtered aggregator, search, group by, top N  | 50 | 200 |
+
+Following is a table that shows the class used for each of the above benchmarks.
 
 | Benchmark Name | Benchmark Class and Method |
 | --- | --- |
@@ -174,16 +180,3 @@ Fig 2 depicts the benchmarks’ results. The horizontal axis indicates Oak’s p
 | search | `SearchBenchmark.querySingleIncrementalIndex` |
 | group by | `GroupByBenchmark.querySingleIncrementalIndex` |
 | top N | `TopNBenchmark.querySingleIncrementalIndex` |
-</details>
-
-We ran each of the above benchmarks with sufficient number of warmup and test iterations, depending on the execution time of each test (see below).
-In addition, we repeated this process four times for each test.
-
-| Group | Benchmarks | Warmup Iterations | Test Iteration |
-| --- | --- | --- | --- |
-| ingest | add rows | 30| 100 |
-| persist | persist | 10 | 50 |
-| read | read, read (with filters) | 100| 1,000 |
-| query | scan, timeseries, filtered aggregator, search, group by, top N  | 50 | 200 |
-
-
