@@ -133,7 +133,7 @@ We exercise both plain index and rollup index generation (1000 rows per unique t
 We allocate each indexing task JVM the minimum amount of RAM at which it can sustain the maximum single-thread indexing speed (i.e., with less memory the task would experience either an OOM exception or a severe GC-incurred performance drop). With the OakMap-based index, the memory footprint is about 4.5GB/task (~1.4KB/row, or 1.17x overhead). With the on-heap CSL-based implementation it is about 7GB/task (~3.4KB/row, or 2.83x overhead), whereas for the off-heap one it is about 6.5GB/task (~3.1KB/row, or 2.56x overhead).
 In other words, the CSL-based index requires a 2.5GB RAM headroom per task, to manage the GC overhead. 
 
-Figure 1 depicts the results (Figure 1a is task-centric whereas Figure 1b is RAM-centric). The OakMap-based index scales to 8 indexing tasks, whereas the CSL-based implementations can only scale up to 5 tasks (OOM exception beyond that scale). We see that the new index is significantly more memory-efficient - i.e., it uses far less memory (40%) to achieve the same performance. In case the RAM resource is scarce, this also translates to double the system throughput (indexing speed) with the same memory budget. 
+Figure 1 depicts the results (Figure 1a is task-centric whereas Figure 1b is RAM-centric). The OakMap-based index scales to 8 indexing tasks, whereas the CSL-based implementations can only scale up to 5 tasks (OOM exception beyond that scale). We see that the new index is significantly more memory-efficient - i.e., it uses far less memory (40%) to achieve the same performance. In case the RAM resource is scarce, this also translates to nearly double the system throughput (indexing speed) with the same memory budget. 
 
 | |
 |:--:|
