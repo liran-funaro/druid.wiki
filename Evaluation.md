@@ -133,9 +133,9 @@ We exercise both plain index and rollup index generation (1000 rows per unique t
 We allocate each indexing task JVM the minimum amount of RAM at which it can sustain the maximum single-thread indexing speed (i.e., with less memory the task would experience either an OOM exception or a severe GC-incurred performance drop). With the OakMap-based index, the memory footprint is about 4.5GB/task (~1.4KB/row, or 1.17x overhead). With the on-heap CSL-based implementation it is about 7GB/task (~3.4KB/row, or 2.83x overhead), whereas for the off-heap one it is about 6.5GB/task (~3.1KB/row, or 2.56x overhead).
 In other words, the CSL-based index requires a 2.5GB RAM headroom per task, to manage the GC overhead. 
 
-Figure 1 depicts the results (Figure 1a is task-centric whereas Figure 1b is RAM-centric). The OakMap-based index scales to 8 indexing tasks, whereas the CSL-based implementations can only scale up to 5 tasks (OOM exception beyond that scale). We see that the new index is significantly more memory-efficient - i.e., it uses 60% less memory to achieve the same performance. In case the RAM resource is scarce, this also translates to nearly double the system's ingestion-throughput with the same memory budget. 
+Figure 1 depicts the results (Figure 1a is task-centric, Figure 1b is RAM-centric, and Figure 1c is CPU-centric). The OakMap-based index scales to 8 indexing tasks, whereas the CSL-based implementations can only scale up to 5 tasks (Figure 1a) due to OOM exception beyond that scale. We see that the new index is significantly more memory-efficient and CPU-efficient. It uses 60% less memory (Figure 1b) and 50% less CPU-time (Figure 1c) to achieve the same performance. In case the RAM resource is scarce, this also translates to nearly double the system's ingestion-throughput with the same memory budget (Figure 1b), and a 75% increase in throughput with the same CPU-time budget (Figure 1c). 
 
-| |
+| Figure 1. Index ingestion. |
 |:--:|
 | [[img/system-concurrency.png]] |
 | <b>Figure 1a</b>. Index ingestion - task-centric (throughput scaling with #tasks). |
@@ -153,7 +153,7 @@ We present here Druid’s benchmarks that are relevant to the incremental index 
 
 Wherever the benchmark supports, we tested with and without rollups, and the query benchmarks were tested in ascending and descending order. Figure 2 depicts the benchmarks' results. Oak's implementation had better throughput in the ingestion benchmark (Figure 2 - add rows) because it used significantly less on-heap objects and thus much less time was spent in GC. Queries that required the result to be in descending order (Figure 2 - scan, timeseries, filtered aggregator) run’s much faster using Oak’s implementation.
 
-| |
+| Figure 2. Druid's benchmarks. |
 |--|
 | [[img/benchmarks-all.png]] |
 | <b>Figure 2</b>. Druid's benchmarks. The horizontal axis indicates Oak's performance compared to on-heap performance. The 100% red mark indicates the performance with the on-heap implementation, higher than 100% means Oak implementation had better throughput than the off-heap one. The error bars indicate the confidence interval of the measurements that result from running the same benchmark with different parameters. |
