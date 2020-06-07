@@ -4,7 +4,7 @@ This is mainly due to the large number of metadata objects created by Java's `Co
 For that, We implemented an alternative incremental-index (`OakIncrementalIndex`) that has two main attributes that are different from the current implementations:
 
 1. It stores both **keys** and **values** off-heap (as opposed to the off-heap implementation that stores only the **values** off-heap).
-2. It is based on [`OakMap`](https://github.com/yahoo/Oak) [1] instead of Java’s `ConcurrentSkipList` (CSL).
+1. It is based on [`OakMap`](https://github.com/yahoo/Oak) [1] instead of Java’s `ConcurrentSkipList` (CSL).
 
 These two changes significantly reduce the number of heap-objects and thus decrease dramatically the GC's memory and performance overhead.
 
