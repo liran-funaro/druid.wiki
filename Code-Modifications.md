@@ -1,4 +1,3 @@
-### Description
 The code modifications we proposed are organized in four commits:
   1. Introduce `OakIncrementalIndex`
   2. Add **test** cases for `OakIncrementalIndex`
