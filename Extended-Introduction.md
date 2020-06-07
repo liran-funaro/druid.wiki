@@ -4,6 +4,7 @@ We suggest a high-performance, memory-efficient implementation of the `Increment
 
 We have a robust PoC implementation of Oak-based IncrementalIndex (passing all unit tests and stress tests), which we are interested in contributing to Druid in one or more drops. The role of this git issue is to serve as an umbrella for community discussion and ensuing PR’s. The code modification can be viewed in PR#TBD.
 
+### More about Oak
 OakMap stores all data (keys and values) off-heap, and requires two orders-of-magnitude less on-heap metadata objects. All in all, the on-heap metadata overhead in OakMap is less than 2% in typical use cases, rendering near-optimal RAM utilization and negligible GC overhead. 
 
 Note that OakMap introduces an extra data copy in every code path (to off-heap buffers upon ingestion, and from off-heap buffers upon queries). However, it mitigates this overhead through (1) GC elimination, and (2) optimized zero-copy (ZC) API, which allows in-place updates and selective retrieval of data. OakMap has simple built-in memory management, which allocates and releases system memory on behalf of the application. This blends well with Druid’s memory usage pattern, as IncrementalIndex monotonically grows until the flush to disk, and is released in bulk once the flush is complete. 
