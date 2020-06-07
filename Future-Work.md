@@ -1,1 +1,6 @@
+### Indexer
+The Oak-based IncrementalIndex aligns particularly well with the new multithreaded Indexer architecture, which ingests multiple indexes in parallel within a single JVM for better use of RAM. The Indexer service ingests each index through a dedicated writer thread. The Oak-based index could shine even better if the future generation of indexing services chooses the multi-writer approach. Evaluating `OakIncrementalIndex` with the new new multithreaded Indexer architecture remains as future work.
+
+### String Indexer
 The string indexer implementation uses integer arrays (`int[]`) and `ArrayIndexer` class interchangeably. For example, to compare two keys, an integer array is used, but for queries, the  `ArrayIndexer` is used. Since Oak uses off-heap keys, it requires an instantiation of a new integer array for each key comparison. To mitigate these redundant instantiations, we suggest replacing the comparison API to use the `ArrayIndexer` API. We implemented a lazy evaluation array indexer that reads the data directly from the off-heap buffer instead of instantiating a new integer array. We use this lazy evaluation indexer for queries, but we yet to modify the comparison API to use it. This is left for future work.
+
