@@ -141,6 +141,8 @@ Figure 1 depicts the results (Figure 1a is task-centric whereas Figure 1b is RAM
 | <b>Figure 1a</b>. Index ingestion - task-centric (throughput scaling with #tasks). |
 | [[img/system-ram.png]] |
 | <b>Figure 1b</b>. Index ingestion - RAM-centric (throughput scaling with RAM budget). |
+| [[img/system-cpu.png]] |
+| <b>Figure 1c</b>. Index ingestion - CPU-centric (throughput scaling with CPU-time budget). |
 
 
 
