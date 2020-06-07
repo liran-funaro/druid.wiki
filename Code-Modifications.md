@@ -1,29 +1,29 @@
 The code modifications we proposed are organized in four commits:
   1. Introduce `OakIncrementalIndex`
-  2. Add **test** cases for `OakIncrementalIndex`
-  3. Add **benchmark** cases for `OakIncrementalIndex`
-  4. Add `incrementalIndexType` ingestion configuration knob
+  1. Add **test** cases for `OakIncrementalIndex`
+  1. Add **benchmark** cases for `OakIncrementalIndex`
+  1. Add `incrementalIndexType` ingestion configuration knob
 
 #### Introduce `OakIncrementalIndex`
 We add a new incremental index implementation: `OakIncrementalIndex`. The implementation is mostly borrowed from `OnheapIncrementalIndex` and `OffheapIncrementalIndex`, but has a few notable differences:
   1. It stores both **keys** and **values** off-heap (as opposed to the off-heap implementation that stores only the **values** off-heap)
-  2. It is based on [`OakMap`](https://github.com/yahoo/Oak) instead of Java’s `ConcurrentSkipList` (CSL)
-  3. It does not need to keep a mapping from row index to an actual row
-  4. It is always ordered (as expected by `FactsHolder.persistIterable()`), even in plain mode
+  1. It is based on [`OakMap`](https://github.com/yahoo/Oak) instead of Java’s `ConcurrentSkipList` (CSL)
+  1. It does not need to keep a mapping from row index to an actual row
+  1. It is always ordered (as expected by `FactsHolder.persistIterable()`), even in plain mode
  
 To achieve the best performance of our implementation, we had to make some modifications to the interfaces of `IncrementalIndexRow` and `IncrementalIndex`. We modified other places in the code to fit these new interfaces.
 
 The modifications to `IncrementalIndex` includes:
   1. A generic index builder: `public IncrementalIndex build(String incrementalIndexType)`.
 It accepts one of three strings: “onheap”, “offheap” and “oak”, and will instantiate a new incremental index accordingly.
-  2. Changed the `getMetric` methods to accept `IncrementalIndexRow` instead of `int rowOffset`, because `OakIncrementalIndex` does not keep a mapping from row index to an actual row.
+  1. Changed the `getMetric` methods to accept `IncrementalIndexRow` instead of `int rowOffset`, because `OakIncrementalIndex` does not keep a mapping from row index to an actual row.
 This does not affect the other implementations performance because in all the cases these methods are used, the caller already had an `IncrementalIndexRow` object.
 
 The modifications to `IncrementalIndexRow` allow lazy evaluation of off-heap keys, without adding an overhead to the on-heap keys case. We add/modify the following methods:
   1. Changed `public Object[] getDims()` to `public Object getDim(int index)`
-  2. Add `public int getDimsLength()`
-  3. Add `public boolean isDimNull(int index)`
-  4. Add `public IndexedInts getStringDim(final int dimIndex)`
+  1. Add `public int getDimsLength()`
+  1. Add `public boolean isDimNull(int index)`
+  1. Add `public IndexedInts getStringDim(final int dimIndex)`
 
 `getStringDim(final int dimIndex)` purpose is to generate a lazy-evaluation version of a string dimension instead of the array of integers that is returned by `getDim(int index)`.
 The modified implementation in `StringDimensionIndexer` and `IncrementalIndexAdapter`, first try to fetch the string dimension using this method, and if it returns `null`, they fall back to using the integer array. This allows our implementation (`OakIncrementalIndex`) to use the lazy-evaluation approach, while the other implementations return `null` and use their existing integer array directly, without performance degradation.
