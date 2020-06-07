@@ -6,5 +6,5 @@
 4. [Test Plan](Test-Plan)
 5. [Evaluation](Evaluation)
 6. [Code Modifications](Code-Modifications)
-6. [Road Map](Road-Map)
-7. [Future Work](Future-Work)
+7. [Road Map](Road-Map)
+8. [Future Work](Future-Work)
