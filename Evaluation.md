@@ -146,7 +146,7 @@ Figure 1 depicts the results (Figure 1a is task-centric, Figure 1b is RAM-centri
 
 
 
-Note that experiments with 5x-10x bigger indexes [1] show that the ingestion with the Oak-based index is not only more memory efficient than with the CSL-based indexes but also much faster. However, we did not alter the `maxRowsInMemory` value here since doing so would have affected the query latencies, which are well-balanced with other parts of the system in the default configuration. 
+Note that experiments with 5x-10x bigger indexes [1] show that the ingestion with the Oak-based index is even more memory and CPU efficient compared with the CSL-based indexes, and significantly faster. However, we did not alter the `maxRowsInMemory` value here since doing so would have affected the query latencies, which are well-balanced with other parts of the system in the default configuration. 
 
 ### Experiment 2 - queries (component-level benchmarks)
 We present here Druid’s benchmarks that are relevant to the incremental index implementation. In all the benchmarks, we set `rowsPerSegment=1000000`. To reduce noise in the results, we disabled the hyper-threading in the machine, pin the benchmark process to one core, and bound the memory allocation to the node of the pinned core.
