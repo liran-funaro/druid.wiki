@@ -1,8 +1,8 @@
 The code modifications we proposed are organized in four commits:
-  1. [``0af1720``](https://github.com/liran-funaro/druid/commit/0af17207f47089f14b305abd335999e4535f17ff) Introduce `OakIncrementalIndex`
-  1. [``a6777be``](https://github.com/liran-funaro/druid/commit/a6777be8eaaec6a0168488f3a9ff8ca52feb380f) Add **test** cases for `OakIncrementalIndex`
-  1. [``95b0b81``](https://github.com/liran-funaro/druid/commit/95b0b81edd8e14b2b19c37825cc042b3a98c0572) Add **benchmark** cases for `OakIncrementalIndex`
-  1. [``eed0606``](https://github.com/liran-funaro/druid/commit/eed0606a67f89b653e8cc402eb0fe36af511de30) Add `incrementalIndexType` ingestion configuration knob
+  1. Introduce `OakIncrementalIndex`
+  1. Add **test** cases for `OakIncrementalIndex`
+  1. Add **benchmark** cases for `OakIncrementalIndex`
+  1. Add `incrementalIndexType` ingestion configuration knob
 
 #### Introduce `OakIncrementalIndex`
 We add a new incremental index implementation: `OakIncrementalIndex`. The implementation is mostly borrowed from `OnheapIncrementalIndex` and `OffheapIncrementalIndex`, but has a few notable differences:
