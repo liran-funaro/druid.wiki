@@ -42,7 +42,8 @@ The modified implementation in `StringDimensionIndexer` and `IncrementalIndexAda
 
 #### Add test cases for `OakIncrementalIndex`
 We modified all the tests that are relevant to the incremental index.
-The modifications include the parametrization of the tests for all incremental-index implementations: on-heap, off-heap, and Oak.
+The modifications include the parametrization of the tests for all incremental-index implementations: on-heap, off-heap, and Oak (except `OnheapIncrementalIndexTest` which runs only for on-heap and Oak).
+In addition, this commit include a bug fix in `OffheapIncrementalIndex` that was found using these tests.
 
 #### Add benchmark cases for `OakIncrementalIndex`
 We added to all the benchmarks that are relevant to the incremental index, an incremental-index parametrization: on-heap, off-heap, or Oak.
