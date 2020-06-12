@@ -47,8 +47,7 @@ We modified all the tests that are relevant to the incremental index. The modifi
 We added to all the benchmarks that are relevant to the incremental index, an incremental-index parametrization: on-heap, off-heap, or Oak.
 In addition, we modified these benchmarks to resolve some issues we encountered.
 
-<details>
-<summary>We list here the additional modifications we made to some of the benchmarks.</summary>
+We list here the additional modifications we made to some of the benchmarks:
 
   * Add some additional parametrization:
      - rollup opportunity for the row generator
@@ -63,7 +62,6 @@ In addition, we modified these benchmarks to resolve some issues we encountered.
   * Add scopes (`@State(Scope.Benchmark)`) that allow us to test the incremental index without the overhead of the setup procedure of the queryable index benchmark
      - One scope for benchmarking queries on the incremental index
      - One scope for benchmarking queries on the queryable index
-</details>
 
 #### Add `incrementalIndexType` ingestion configuration knob
   * Add a method to the `AppenderatorConfig` interface: `String getIncrementalIndexType()` and update all the implementations and tests accordingly
