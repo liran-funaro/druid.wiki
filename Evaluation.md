@@ -8,6 +8,7 @@ We follow Druid’s standard [configuration](https://druid.apache.org/docs/lates
 <details>
 <summary>Example of ingestion schema (JSON) for 8 workers using Oak incremental-index.</summary>
 
+#### Example of ingestion schema (JSON) for 8 workers using Oak incremental-index:
 ```json
 {
   "type": "index_parallel",
