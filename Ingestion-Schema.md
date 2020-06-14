@@ -1,4 +1,4 @@
-## Example of ingestion schema (JSON) for 8 workers using Oak incremental-index:
+#### Example of ingestion schema (JSON) for 8 workers using Oak incremental-index:
 
 ```json
 {
