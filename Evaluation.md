@@ -106,7 +106,9 @@ We follow Druid’s standard [configuration](https://druid.apache.org/docs/lates
     },
     "tuningConfig": {
       "type": "index_parallel",
-      "incrementalIndexType": "oak",
+      "appendableIndexSoec": {
+        "type": "oak"
+      },
       "maxRowsInMemory": 1000000,
       "maxBytesInMemory": 1610612768,
       "maxNumConcurrentSubTasks": 8,
