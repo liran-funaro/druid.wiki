@@ -106,7 +106,7 @@ We follow Druid’s standard [configuration](https://druid.apache.org/docs/lates
     },
     "tuningConfig": {
       "type": "index_parallel",
-      "appendableIndexSoec": {
+      "appendableIndexSpec": {
         "type": "oak"
       },
       "maxRowsInMemory": 1000000,
